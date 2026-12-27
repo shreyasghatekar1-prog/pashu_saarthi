@@ -22,4 +22,17 @@ void main() {
     expect(find.text('Test Gauri'), findsOneWidget);
     expect(find.textContaining('SIMULATED DATA'), findsOneWidget);
   });
+
+  testWidgets('More opens the roadmap with all ten planned feature spaces', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: PashuSaathiApp()));
+    await tester.tap(find.text('More').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Explore feature roadmap'));
+    await tester.pumpAndSettle();
+
+    for (final feature in featurePlans) {
+      expect(find.text(feature.name), findsOneWidget);
+    }
+    expect(find.textContaining('not implemented in v0.1'), findsOneWidget);
+  });
 }
