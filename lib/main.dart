@@ -278,6 +278,21 @@ class HomeScreen extends ConsumerWidget {
             FilledButton.icon(onPressed: () => context.go('/collect'),
               icon: const Icon(Icons.sync), label: const Text('Collect sample data')),
           ]))),
+        const SizedBox(height: 12),
+        Card(child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () => context.push('/features'),
+          child: Padding(padding: const EdgeInsets.all(15), child: Row(children: [
+            const CircleAvatar(backgroundColor: Color(0xFFEAF1DE), foregroundColor: forest,
+              child: Icon(Icons.auto_awesome_outlined)),
+            const SizedBox(width: 12),
+            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Explore the feature roadmap', style: TextStyle(fontWeight: FontWeight.w700)),
+              SizedBox(height: 3), Text('10 ideas planned for future versions'),
+            ])),
+            const Icon(Icons.chevron_right),
+          ])),
+        )),
         const SizedBox(height: 18),
         const SectionTitle('Your cattle'),
         const SizedBox(height: 9),
